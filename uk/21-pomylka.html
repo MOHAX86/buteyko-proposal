@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<script data-uk="1">(function(){try{var s=localStorage,K='lang';function h(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(!a)return;var l=a.getAttribute('hreflang');try{l==='uk'?s.removeItem(K):s.setItem(K,l)}catch(_){}}document.addEventListener('click',h,true);document.addEventListener('auxclick',h,true);}catch(_){}})()</script>
+<base href="/21-oshibka/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>21 помилка новачка в методі Бутейка</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Безкоштовна книга Аліка Муллахметова: 21 типова помилка під час освоєння методу Бутейка та 121 відповідь на часті запитання. PDF, 130 сторінок.">
+<meta property="og:title" content="21 критична помилка новачка в методі Бутейка">
+<meta property="og:description" content="Безкоштовна книга в PDF: що заважає збільшити контрольну паузу та отримати результат.">
+<meta property="og:type" content="book">
+<meta property="og:url" content="https://buteykolive.com/uk/21-pomylka">
+<meta property="og:image" content="https://buteykolive.com/21-oshibka/img/cover.jpg">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="1250">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<!-- Google Analytics: only on the live domain, the github.io preview is not counted -->
+<script>if(location.hostname==="buteykolive.com"){var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id=G-ERE2330W4R";document.head.appendChild(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","G-ERE2330W4R");}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Onest:wght@400;500;600&display=swap">
+<style>
+/* Layout: sky-blue air from the cover, navy type, gold for the "21" and the main action. */
+:root {
+  --bg: #EEF6FD;
+  --sky: #D6EAF9;
+  --band: #E0EDF9;
+  --surface: #FFFFFF;
+  --ink: #0B2A4A;
+  --muted: #3F5F7F;
+  --line: #BCD4EA;
+  --accent: #14609F;
+  --accent-soft: #D3E6F7;
+  --cta: #EBA818;
+  --on-cta: #0B2A4A;
+  --navy: #0B2A4A;
+  --on-navy: #FFFFFF;
+  --signal: #9A6000;
+  --font-display: "Montserrat", "Arial Black", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #071A2E; --sky: #0C2A47; --band: #0A2036; --surface: #0E2640; --ink: #E7F2FC; --muted: #9DB9D4; --line: #21415F;
+    --accent: #6DB6F2; --accent-soft: #123556; --cta: #F2B422; --on-cta: #0B2A4A; --navy: #0E2640; --on-navy: #FFFFFF; --signal: #F2B422;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #071A2E; --sky: #0C2A47; --band: #0A2036; --surface: #0E2640; --ink: #E7F2FC; --muted: #9DB9D4; --line: #21415F;
+  --accent: #6DB6F2; --accent-soft: #123556; --cta: #F2B422; --on-cta: #0B2A4A; --navy: #0E2640; --on-navy: #FFFFFF; --signal: #F2B422;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.65 var(--font-body);
+  -webkit-text-size-adjust: 100%;
+}
+img { max-width: 100%; }
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.wrap {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+section { padding-block: 72px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.15; margin: 0; text-wrap: balance; letter-spacing: -0.015em; }
+h1 { font-size: clamp(1.9rem, 4.6vw, 3.1rem); }
+h2 { font-size: clamp(1.45rem, 3vw, 2.1rem); }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0; }
+.eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 60ch; }
+.section-head { display: grid; gap: 14px; margin-bottom: 40px; max-width: 760px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 15px 26px; border-radius: 10px;
+  background: var(--cta); color: var(--on-cta);
+  font: 600 1.05rem/1.2 var(--font-body); text-decoration: none;
+  border: 2px solid var(--cta);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px var(--cta); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--accent); box-shadow: none; }
+.btn svg { width: 20px; height: 20px; flex: none; }
+
+/* Header */
+.top { padding-block: 18px; border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.brand { font: 600 1.05rem var(--font-display); color: var(--ink); text-decoration: none; }
+.brand span { color: var(--accent); }
+.top nav { display: flex; gap: 22px; flex-wrap: wrap; }
+.top nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
+.top nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding-block: 56px 72px; background: linear-gradient(180deg, var(--sky) 0%, var(--bg) 100%); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 56px; align-items: center; }
+.hero-copy { display: grid; gap: 24px; justify-items: start; }
+.hero h1 .sub { display: block; margin-top: 18px; font: 500 clamp(1.1rem, 2vw, 1.4rem)/1.4 var(--font-body); color: var(--muted); letter-spacing: 0; }
+.cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.note { font-size: 0.95rem; color: var(--muted); margin-top: -8px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 0.92rem; color: var(--muted); padding: 0; margin: 0; list-style: none; }
+.facts li { display: flex; gap: 6px; }
+.facts b { color: var(--ink); font-weight: 600; }
+
+/* Cover */
+.cover-wrap { display: grid; justify-items: center; }
+.cover-img { width: min(100%, 440px); height: auto; display: block; border-radius: 18px; box-shadow: 0 30px 60px -30px rgba(11, 42, 74, 0.55); }
+
+/* QR for desktop visitors */
+.qr-card { display: flex; align-items: center; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 18px 12px 12px; max-width: 420px; }
+.qr-card svg { width: 96px; height: 96px; flex: none; border-radius: 6px; }
+.qr-card p { font-size: 0.92rem; line-height: 1.45; color: var(--muted); }
+.qr-card b { color: var(--ink); font-weight: 600; display: block; }
+
+/* How to get */
+.steps { padding-block: 56px 24px; }
+.step-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 0; margin: 0; list-style: none; counter-reset: s; }
+.step-list li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 8px; align-content: start; }
+.step-list .n { width: 36px; height: 36px; border-radius: 50%; background: var(--cta); color: var(--on-cta); display: grid; place-items: center; font: 800 1rem var(--font-display); }
+.step-list b { font: 700 1.05rem/1.3 var(--font-display); }
+.step-list span.d { color: var(--muted); font-size: 0.97rem; line-height: 1.55; }
+
+/* Video */
+.video { position: relative; max-width: 860px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--navy); color: var(--on-navy); display: grid; place-items: center; text-align: center; box-shadow: 0 24px 50px -30px rgba(11, 42, 74, 0.6); }
+.video { aspect-ratio: 9 / 16; max-width: 340px; margin-inline: auto; }
+.video iframe, .video img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.video .play { position: relative; appearance: none; border: 0; cursor: pointer; width: 76px; height: 76px; border-radius: 50%; background: var(--cta); color: var(--on-cta); display: grid; place-items: center; }
+.video .play svg { width: 30px; height: 30px; margin-left: 4px; }
+.video .ph { display: grid; gap: 14px; justify-items: center; padding: 24px; }
+.video .ph p { max-width: 36ch; opacity: .9; }
+.video .ph a { color: var(--cta); font-weight: 600; }
+
+/* Problem */
+.problem { background: var(--band); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 16px; padding: 0; margin: 0; list-style: none; }
+.cards li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; font-size: 1rem; line-height: 1.5; }
+.cards li b { display: block; margin-bottom: 6px; font-family: var(--font-display); font-size: 1.05rem; }
+.problem .after { margin-top: 32px; max-width: 62ch; font-size: 1.1rem; }
+
+/* Rule of the left hand */
+.fingers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: end; padding: 0; margin: 0 0 32px; list-style: none; }
+.finger {
+  background: var(--accent-soft); border: 1px solid var(--line);
+  border-radius: 999px 999px 14px 14px;
+  padding: 28px 12px 20px; text-align: center;
+  display: grid; align-content: space-between; justify-items: center; gap: 14px;
+  font: 700 0.98rem/1.3 var(--font-display);
+}
+.finger:nth-child(1) { min-height: 190px; }
+.finger:nth-child(2) { min-height: 230px; }
+.finger:nth-child(3) { min-height: 250px; }
+.finger:nth-child(4) { min-height: 225px; }
+.finger:nth-child(5) { min-height: 180px; }
+.finger .n { font: 800 1rem var(--font-display); color: var(--signal); letter-spacing: 0.08em; }
+.check { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px 28px; max-width: 760px; }
+.check p + p { margin-top: 10px; }
+.check b { font-family: var(--font-display); }
+
+/* Contents */
+.contents { background: var(--band); }
+.part { margin-bottom: 56px; }
+.part:last-child { margin-bottom: 0; }
+.part-title { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+.part-title .tag { font: 600 0.8rem var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.errors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; padding: 0; margin: 0; list-style: none; }
+.errors li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 0.98rem; line-height: 1.45; }
+.errors .n { font: 800 1.05rem var(--font-display); color: var(--signal); font-variant-numeric: tabular-nums; }
+.errors .p, .topics .p { font-size: 0.82rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; padding: 0; margin: 0; list-style: none; }
+.topics li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 0.98rem; line-height: 1.45; }
+
+/* Book pages */
+.pages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.pages figure { margin: 0; display: grid; gap: 12px; align-content: start; }
+.pages button { appearance: none; border: 0; padding: 0; background: none; cursor: zoom-in; border-radius: 10px; display: block; width: 100%; }
+.pages img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 24px 40px -28px rgba(11, 42, 74, 0.6); transition: transform .2s ease; }
+.pages button:hover img { transform: translateY(-4px); }
+.pages button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.pages figcaption { font-size: 0.92rem; color: var(--muted); line-height: 1.45; }
+.pages figcaption b { color: var(--ink); font-weight: 600; }
+dialog.lb { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; overflow: visible; }
+dialog.lb::backdrop { background: rgba(7, 26, 46, 0.82); }
+dialog.lb img { display: block; max-width: 94vw; max-height: 92vh; width: auto; height: auto; border-radius: 8px; cursor: zoom-out; }
+
+/* Excerpt */
+.excerpt .wrap { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.excerpt figure { margin: 0; max-width: 760px; }
+.excerpt blockquote { margin: 0; font: 500 clamp(1.25rem, 2.4vw, 1.65rem)/1.5 var(--font-body); text-wrap: pretty; }
+.excerpt blockquote p + p { margin-top: 16px; }
+.excerpt figcaption { margin-top: 22px; color: var(--muted); font-size: 0.95rem; }
+
+/* Audience */
+.audience { background: var(--band); }
+.who { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; padding: 0; margin: 0; list-style: none; }
+.who li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+.who b { display: block; font: 600 1.1rem var(--font-display); margin-bottom: 6px; }
+.who span { color: var(--muted); font-size: 0.98rem; display: block; line-height: 1.55; }
+
+/* Author */
+.author .wrap { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; align-items: start; }
+.portrait { width: 260px; max-width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 24px 50px -32px rgba(11, 42, 74, 0.6); }
+.author-copy { display: grid; gap: 18px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; padding: 0; margin: 8px 0 0; list-style: none; }
+.stats li { border-top: 2px solid var(--accent); padding-top: 12px; font-size: 0.92rem; color: var(--muted); line-height: 1.4; }
+.stats b { display: block; font: 800 1.8rem/1.1 var(--font-display); color: var(--ink); margin-bottom: 4px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 4px; }
+
+/* FAQ */
+.faq { background: var(--band); }
+.faq-list { max-width: 820px; display: grid; gap: 10px; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+summary { cursor: pointer; list-style: none; padding: 18px 22px; font: 700 1rem/1.4 var(--font-display); display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font: 400 1.6rem/1 var(--font-body); color: var(--accent); flex: none; }
+details[open] summary::after { content: "\2212"; }
+details p { padding: 0 22px 20px; color: var(--muted); max-width: 68ch; }
+
+/* Safety */
+.safety .box { border: 1px solid var(--line); border-left: 6px solid var(--signal); background: var(--surface); border-radius: 12px; padding: 32px; display: grid; gap: 18px; max-width: 900px; }
+.safety ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.safety ul li::marker { color: var(--signal); }
+.safety .small { font-size: 0.92rem; color: var(--muted); }
+
+/* Final CTA */
+.final { background: var(--navy); color: var(--on-navy); text-align: center; }
+.final .wrap { display: grid; gap: 22px; justify-items: center; }
+.final h2 { max-width: 20ch; }
+.final p { max-width: 54ch; opacity: .92; }
+.final .btn:focus-visible { outline-color: var(--on-navy); }
+
+/* Contacts + footer */
+.contacts { padding-block: 56px 32px; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; margin-bottom: 40px; }
+.contact-grid h3 { font-size: 0.8rem; font-family: var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+.contact-grid p, .contact-grid a { overflow-wrap: anywhere; }
+footer .legal { border-top: 1px solid var(--line); padding-top: 24px; font-size: 0.85rem; color: var(--muted); display: grid; gap: 8px; max-width: 900px; }
+
+@media (max-width: 900px) {
+  section { padding-block: 56px; }
+  .hero { padding-block: 40px 56px; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .cover-wrap { order: -1; }
+  .cover-img { width: min(100%, 320px); }
+  .errors, .topics { grid-template-columns: minmax(0, 1fr); }
+  .author .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .portrait { width: 180px; }
+  .step-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .qr-card { display: none; }
+}
+@media (max-width: 760px) {
+  .pages { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 16px; }
+  .pages li { scroll-snap-align: center; }
+  .fingers { grid-template-columns: minmax(0, 1fr); }
+  .finger, .finger:nth-child(n) { min-height: 0; border-radius: 14px; grid-template-columns: auto minmax(0, 1fr); text-align: left; justify-items: start; align-content: center; padding: 16px 18px; }
+  .top nav { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pages img { transition: none; }
+  .btn { transition: none; }
+}
+/* phone: button on the first screen, folded contents, button pinned at the bottom */
+[hidden] { display: none !important; }
+.more, .stick { display: none; }
+@media (max-width: 900px) {
+  .hero { padding-block: 20px 40px; }
+  .hero .wrap { gap: 16px; }
+  .cover-img { width: min(40%, 150px); }
+  .hero-copy { gap: 14px; }
+  .hero-copy > .lead { order: 1; }
+  .hero-copy > .facts { order: 2; }
+  .hero h1 .sub { margin-top: 8px; }
+}
+@media (max-width: 760px) {
+  .contents:not(.open) .errors li:nth-child(n+8), .contents:not(.open) .topics li:nth-child(n+5) { display: none; }
+  .more { display: flex; width: 100%; justify-content: center; margin-top: 20px; }
+  .stick { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); transform: translateY(110%); visibility: hidden; transition: transform .25s, visibility .25s; }
+  .stick.show { transform: none; visibility: visible; }
+  .stick .btn { width: 100%; justify-content: center; }
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Book","@id":"https://buteykolive.com/21-oshibka/#book","name":"21 критична помилка новачка в методі Бутейка","inLanguage":"uk","bookFormat":"https://schema.org/EBook","numberOfPages":130,"datePublished":"2026","isAccessibleForFree":true,"image":"https://buteykolive.com/21-oshibka/img/cover.jpg","url":"https://buteykolive.com/uk/21-pomylka","author":{"@type":"Person","name":"Алік Муллахметов","url":"https://buteykolive.com/uk/about"},"offers":{"@type":"Offer","price":0,"priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://buteykolive.com/uk/21-pomylka"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Як отримати книгу?","acceptedAnswer":{"@type":"Answer","text":"Натисніть кнопку «Завантажити книгу в Telegram». Відкриється Telegram-бот: натисніть «Старт», і бот надішле PDF прямо в чат."}},{"@type":"Question","name":"Книга справді безкоштовна?","acceptedAnswer":{"@type":"Answer","text":"Так. Завантаження безкоштовне. Автор дозволяє копіювати та поширювати книгу повністю або частинами в друкованому та електронному вигляді за умови, що зазначено ім’я автора та назву книги."}},{"@type":"Question","name":"Це курс із вправами?","acceptedAnswer":{"@type":"Answer","text":"Ні. Це книга про те, як уникати типових помилок: вона пояснює принципи методу, фізіологію дихання та відповідає на часті запитання. Автор рекомендує консультації з підготовленим методистом, тому що збоку помилки видно краще."}},{"@type":"Question","name":"Чи підійде книга, якщо я тільки починаю?","acceptedAnswer":{"@type":"Answer","text":"Так. Перша частина написана для новачків, а довідник зі 121 запитання зручно відкривати в міру практики."}},{"@type":"Question","name":"Чи можна перекладати та переказувати книгу?","acceptedAnswer":{"@type":"Answer","text":"Так, перекладати, скорочувати та переробляти можна. Потрібно зазначити автора та назву книги й позначити внесені зміни."}},{"@type":"Question","name":"Чи замінює книга консультацію лікаря?","acceptedAnswer":{"@type":"Answer","text":"Ні. Книга освітня і не містить діагнозів та призначень. Докладніше в блоці про безпеку нижче."}}]}]}</script>
+<style id="brand-26-11">
+:root,:root[data-theme="dark"],:root[data-theme="light"]{--bg:#FFFFFF!important;--sky:#EEE4DC!important;--band:#F4EFEA!important;--surface:#FFFFFF!important;--ink:#001048!important;--muted:#4F3127!important;--line:#C6B4AF!important;--accent:#404F87!important;--accent-soft:#E8EAF3!important;--cta:#001048!important;--on-cta:#FFFFFF!important;--navy:#001048!important;--on-navy:#FFFFFF!important;--signal:#836A62!important;--font-display:"Roboto Condensed",system-ui,sans-serif!important;--font-body:"Roboto Condensed",system-ui,sans-serif!important}
+body,h1,h2,h3,button{font-family:"Roboto Condensed",system-ui,sans-serif!important}
+h1,h2,h3{font-weight:500!important}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;700&display=swap">
+<link rel="canonical" href="https://buteykolive.com/uk/21-pomylka">
+<link rel="alternate" hreflang="uk" href="https://buteykolive.com/uk/21-pomylka">
+<link rel="alternate" hreflang="ru" href="https://buteykolive.com/21-oshibka/">
+<link rel="alternate" hreflang="en" href="https://buteykolive.com/en/21-mistakes">
+<link rel="alternate" hreflang="x-default" href="https://buteykolive.com/21-oshibka/">
+<style id="lang21">.top nav{margin-left:auto}.top .lang21{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font-weight:700;font-size:.95rem;text-decoration:none;color:inherit}</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/uk/" title="На головну">Бутейко<span>Live</span></a>
+    <nav aria-label="Розділи сторінки">
+      <a href="/uk/21-pomylka#video" data-video hidden>Відео</a> <a href="/uk/21-pomylka#rule">Правило лівої руки</a> <a href="/uk/21-pomylka#inside">Що всередині</a> <a href="/uk/21-pomylka#author">Автор</a> <a href="/uk/21-pomylka#faq">Питання</a>
+    </nav>
+<a class="lang21" href="/en/21-mistakes" hreflang="en" lang="en">EN</a>
+<a class="lang21" href="/21-oshibka/" hreflang="ru" lang="ru">РУС</a>
+
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Безкоштовна книга · PDF · 130 сторінок</p>
+        <h1>
+          21 критична помилка новачка в методі Бутейка <span class="sub">Що заважає збільшити контрольну паузу та отримати результат</span>
+        </h1>
+        <p class="lead">Розбір найчастіших помилок під час освоєння методу вольової ліквідації глибокого дихання та 121 відповідь на запитання, які найчастіше ставлять початківці.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://t.me/buteyko_bot?start=6b0427357f24747de80c9dcc" data-cta target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            Завантажити книгу в Telegram
+          </a>
+          <a class="btn ghost" href="/uk/21-pomylka#inside">Що всередині</a>
+        </div>
+        <p class="note">Книга безкоштовна. Кнопка відкриє Telegram-бот, він надішле вам PDF.</p>
+        <div class="qr-card"><svg viewBox="0 0 37 37" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR-код: відкрити бота з книгою в Telegram" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path d="M2 2h7v1h-7zM12 2h1v1h-1zM14 2h4v1h-4zM21 2h1v1h-1zM23 2h1v1h-1zM25 2h1v1h-1zM28 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM15 3h5v1h-5zM23 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM14 4h2v1h-2zM17 4h1v1h-1zM22 4h3v1h-3zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h3v1h-3zM14 5h1v1h-1zM16 5h2v1h-2zM19 5h2v1h-2zM22 5h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM30 5h3v1h-3zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM11 6h1v1h-1zM17 6h2v1h-2zM21 6h1v1h-1zM23 6h3v1h-3zM28 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h2v1h-2zM13 7h2v1h-2zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h7v1h-7zM11 9h3v1h-3zM16 9h1v1h-1zM18 9h1v1h-1zM20 9h2v1h-2zM23 9h1v1h-1zM25 9h2v1h-2zM2 10h5v1h-5zM8 10h4v1h-4zM13 10h1v1h-1zM18 10h3v1h-3zM22 10h1v1h-1zM24 10h1v1h-1zM27 10h1v1h-1zM29 10h1v1h-1zM31 10h1v1h-1zM33 10h1v1h-1zM5 11h1v1h-1zM12 11h1v1h-1zM14 11h4v1h-4zM21 11h1v1h-1zM23 11h3v1h-3zM27 11h2v1h-2zM32 11h3v1h-3zM3 12h2v1h-2zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM15 12h5v1h-5zM23 12h2v1h-2zM27 12h1v1h-1zM31 12h1v1h-1zM33 12h1v1h-1zM3 13h1v1h-1zM6 13h2v1h-2zM10 13h1v1h-1zM14 13h2v1h-2zM17 13h1v1h-1zM21 13h3v1h-3zM25 13h1v1h-1zM32 13h1v1h-1zM3 14h2v1h-2zM6 14h4v1h-4zM11 14h2v1h-2zM14 14h1v1h-1zM16 14h2v1h-2zM19 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM30 14h2v1h-2zM3 15h1v1h-1zM17 15h2v1h-2zM20 15h3v1h-3zM24 15h3v1h-3zM28 15h1v1h-1zM33 15h2v1h-2zM2 16h1v1h-1zM5 16h2v1h-2zM8 16h7v1h-7zM22 16h3v1h-3zM26 16h2v1h-2zM29 16h2v1h-2zM33 16h1v1h-1zM2 17h1v1h-1zM4 17h2v1h-2zM9 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h5v1h-5zM27 17h1v1h-1zM29 17h1v1h-1zM32 17h1v1h-1zM2 18h4v1h-4zM7 18h2v1h-2zM11 18h3v1h-3zM19 18h1v1h-1zM22 18h1v1h-1zM27 18h1v1h-1zM29 18h2v1h-2zM33 18h1v1h-1zM2 19h1v1h-1zM5 19h1v1h-1zM11 19h2v1h-2zM14 19h4v1h-4zM20 19h2v1h-2zM23 19h3v1h-3zM27 19h2v1h-2zM31 19h1v1h-1zM33 19h2v1h-2zM3 20h1v1h-1zM6 20h3v1h-3zM10 20h1v1h-1zM12 20h1v1h-1zM15 20h4v1h-4zM22 20h1v1h-1zM24 20h1v1h-1zM28 20h1v1h-1zM30 20h2v1h-2zM33 20h1v1h-1zM3 21h1v1h-1zM6 21h2v1h-2zM9 21h4v1h-4zM14 21h2v1h-2zM22 21h2v1h-2zM25 21h1v1h-1zM27 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM3 22h1v1h-1zM5 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM14 22h1v1h-1zM16 22h2v1h-2zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h4v1h-4zM29 22h2v1h-2zM33 22h1v1h-1zM2 23h1v1h-1zM4 23h3v1h-3zM9 23h1v1h-1zM11 23h2v1h-2zM18 23h2v1h-2zM21 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM28 23h2v1h-2zM31 23h1v1h-1zM33 23h2v1h-2zM2 24h1v1h-1zM4 24h3v1h-3zM8 24h2v1h-2zM11 24h1v1h-1zM13 24h2v1h-2zM17 24h2v1h-2zM20 24h1v1h-1zM22 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM31 24h1v1h-1zM33 24h1v1h-1zM2 25h1v1h-1zM7 25h1v1h-1zM9 25h5v1h-5zM16 25h1v1h-1zM20 25h2v1h-2zM23 25h1v1h-1zM25 25h4v1h-4zM31 25h2v1h-2zM2 26h2v1h-2zM8 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM17 26h1v1h-1zM19 26h2v1h-2zM22 26h1v1h-1zM26 26h6v1h-6zM34 26h1v1h-1zM10 27h1v1h-1zM14 27h3v1h-3zM18 27h1v1h-1zM21 27h1v1h-1zM23 27h2v1h-2zM26 27h1v1h-1zM30 27h3v1h-3zM34 27h1v1h-1zM2 28h7v1h-7zM10 28h1v1h-1zM12 28h1v1h-1zM15 28h3v1h-3zM20 28h1v1h-1zM22 28h2v1h-2zM25 28h2v1h-2zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h2v1h-2zM2 29h1v1h-1zM8 29h1v1h-1zM14 29h2v1h-2zM17 29h2v1h-2zM20 29h4v1h-4zM25 29h2v1h-2zM30 29h1v1h-1zM32 29h3v1h-3zM2 30h1v1h-1zM4 30h3v1h-3zM8 30h1v1h-1zM10 30h2v1h-2zM14 30h1v1h-1zM16 30h2v1h-2zM19 30h1v1h-1zM22 30h1v1h-1zM26 30h5v1h-5zM33 30h1v1h-1zM2 31h1v1h-1zM4 31h3v1h-3zM8 31h1v1h-1zM10 31h3v1h-3zM18 31h1v1h-1zM20 31h2v1h-2zM23 31h3v1h-3zM27 31h1v1h-1zM29 31h3v1h-3zM33 31h2v1h-2zM2 32h1v1h-1zM4 32h3v1h-3zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h3v1h-3zM17 32h4v1h-4zM23 32h3v1h-3zM28 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM10 33h2v1h-2zM13 33h1v1h-1zM16 33h2v1h-2zM21 33h1v1h-1zM23 33h1v1h-1zM25 33h4v1h-4zM31 33h2v1h-2zM2 34h7v1h-7zM10 34h1v1h-1zM12 34h2v1h-2zM18 34h3v1h-3zM22 34h1v1h-1zM25 34h4v1h-4zM30 34h1v1h-1zM33 34h1v1h-1z" fill="#0B2A4A"/></svg><p><b>Відкрили сайт з комп’ютера?</b>Наведіть камеру телефона на код, і бот відкриється в Telegram.</p></div>
+        <ul class="facts">
+          <li>Автор: <b>Алік Муллахметов</b></li>
+          <li>Формат: <b>PDF, A4</b></li>
+          <li>Розмір: <b>близько 9,3 МБ</b></li>
+          <li>Рік: <b>2026</b></li>
+          <li>Допомога у створенні: <b>Аленький Цветочек</b></li>
+        </ul>
+      </div>
+      <div class="cover-wrap">
+        <img class="cover-img" src="img/cover.jpg" width="1000" height="1250" alt="Обкладинка книги «21 критична помилка новачка в методі Бутейка»">
+      </div>
+    </div>
+  </section>
+
+  <section class="steps" id="get">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:24px">
+        <p class="eyebrow">Як отримати книгу</p>
+        <h2>Три кроки, менше хвилини</h2>
+      </div>
+      <ol class="step-list">
+        <li><span class="n">1</span><b>Натисніть «Завантажити книгу в Telegram»</b><span class="d">Відкриється Telegram з ботом. Потрібен застосунок або вебверсія Telegram.</span></li>
+        <li><span class="n">2</span><b>Натисніть «Старт» у боті</b><span class="d">Бот відповість повідомленням і підкаже, що робити далі.</span></li>
+        <li><span class="n">3</span><b>Отримайте PDF</b><span class="d">Книга прийде файлом прямо в чат. Збережіть її та читайте на телефоні або комп’ютері.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="video" data-video hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Відео</p>
+        <h2>Відео про книгу</h2>
+        <p class="lead" id="video-soon" hidden>Ролик оновлюється і скоро з’явиться тут.</p>
+      </div>
+      <div class="video" id="video-box">
+        <div class="ph">
+          <p>Тут буде відео. Поки що його можна подивитися на YouTube-каналі автора.</p>
+          <a href="https://www.youtube.com/@buteykolive" target="_blank" rel="noopener">Відкрити канал на YouTube</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="problem">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Знайома ситуація</p>
+        <h2>Ви займаєтеся регулярно, а контрольна пауза не росте</h2>
+        <p class="lead">Людина може займатися тижнями й місяцями та не розуміти, чому показники не покращуються. Найчастіше причина в деталях, які важко помітити самому.</p>
+      </div>
+      <ul class="cards">
+        <li><b>Дихають рідше</b>Замість того щоб зменшувати глибину дихання, починають зменшувати його частоту.</li>
+        <li><b>Розтягують затримки</b>Вважають, що чим довше терпиш, тим краще, і роблять затримки головною вправою.</li>
+        <li><b>Напружуються</b>Замість розслаблення затискають дихальні м’язи, грудну клітку та живіт.</li>
+        <li><b>Неправильно вимірюють КП</b>Контрольну паузу «витискають» терпінням або зриваються в глибокий вдих.</li>
+        <li><b>Змінюють вправи</b>Шукають «найефективнішу» і не доводять до результату базове тренування.</li>
+      </ul>
+      <p class="after">Книга вчить знаходити такі помилки, розуміти їхні причини та вчасно виправляти практику.</p>
+    </div>
+  </section>
+
+  <section id="rule">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Помилка №2 з книги</p>
+        <h2>Весь метод уміщається на пальцях лівої руки</h2>
+        <p class="lead">К. П. Бутейко пропонував запам’ятовувати суть методу за п’ятьма пальцями. Новачки часто пам’ятають вправи, але забувають принцип, заради якого їх виконують.</p>
+      </div>
+      <ol class="fingers" aria-label="Правило лівої руки">
+        <li class="finger"><span class="n">1</span>зменшення</li>
+        <li class="finger"><span class="n">2</span>глибини</li>
+        <li class="finger"><span class="n">3</span>дихання</li>
+        <li class="finger"><span class="n">4</span>розслабленням діафрагми</li>
+        <li class="finger"><span class="n">5</span>до нестачі повітря</li>
+      </ol>
+      <div class="check">
+        <p><b>Перевірка будь-якої вправи.</b> Якщо сумніваєтеся, чи правильно ви дихаєте, поставте собі три запитання:</p>
+        <p>Чи зменшую я саме глибину дихання? Чи відбувається це через розслаблення? Чи з’являється необхідне відчуття нестачі повітря?</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="inside" class="contents">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Що всередині</p>
+        <h2>Дві частини: розбір помилок і довідник на 121 запитання</h2>
+        <p class="lead">Зміст у PDF клікабельний: з нього можна перейти одразу до потрібного розділу і так само повернутися.</p>
+      </div>
+
+      <div class="part">
+        <div class="part-title"><span class="tag">Частина I</span><h3>21 критична помилка новачка</h3></div>
+        <ol class="errors">
+          <li><span class="n">1</span><span>Вчитися методу Бутейка за роликами в Інтернеті</span><span class="p">стор. 16</span></li>
+          <li><span class="n">2</span><span>Не знати напам’ять «правило лівої руки»</span><span class="p">стор. 19</span></li>
+          <li><span class="n">3</span><span>Не вивчати теорію методу та основи фізіології дихання</span><span class="p">стор. 22</span></li>
+          <li><span class="n">4</span><span>Практикувати метод, не відчувши на собі глибокодихальну пробу</span><span class="p">стор. 25</span></li>
+          <li><span class="n">5</span><span>Вважати затримки дихання головною вправою методу</span><span class="p">стор. 28</span></li>
+          <li><span class="n">6</span><span>Намагатися зменшувати частоту дихання замість глибини дихання</span><span class="p">стор. 31</span></li>
+          <li><span class="n">7</span><span>Не відстежувати динаміку контрольної паузи до і після тренування та вранці раз на тиждень</span><span class="p">стор. 34</span></li>
+          <li><span class="n">8</span><span>Гнатися за зростанням контрольної паузи будь-якою ціною</span><span class="p">стор. 37</span></li>
+          <li><span class="n">9</span><span>Під час відчуття нестачі повітря забувати давати собі команду розслабитися</span><span class="p">стор. 40</span></li>
+          <li><span class="n">10</span><span>Не зберігати легке відчуття нестачі повітря протягом усього тренування</span><span class="p">стор. 43</span></li>
+          <li><span class="n">11</span><span>Ігнорувати вправи на поставу</span><span class="p">стор. 47</span></li>
+          <li><span class="n">12</span><span>У разі закладеності носа не використовувати спеціальні вправи для його звільнення</span><span class="p">стор. 50</span></li>
+          <li><span class="n">13</span><span>Не звертати уваги на вологу та слиз у носі під час тренування</span><span class="p">стор. 53</span></li>
+          <li><span class="n">14</span><span>Не використовувати фізичні навантаження під час освоєння методу</span><span class="p">стор. 55</span></li>
+          <li><span class="n">15</span><span>Ігнорувати дихання ротом під час мовлення</span><span class="p">стор. 58</span></li>
+          <li><span class="n">16</span><span>Переїдати, не враховуючи, що це сильний роздихувальний чинник</span><span class="p">стор. 61</span></li>
+          <li><span class="n">17</span><span>Не шукати свої роздихувальні чинники й не усувати їх</span><span class="p">стор. 64</span></li>
+          <li><span class="n">18</span><span>Ігнорувати консультації з методистом</span><span class="p">стор. 67</span></li>
+          <li><span class="n">19</span><span>Ігнорувати загартовування та водні процедури</span><span class="p">стор. 70</span></li>
+          <li><span class="n">20</span><span>Шукати нові вправи, коли вже працюють поточні</span><span class="p">стор. 73</span></li>
+          <li><span class="n">21</span><span>Не шукати нову вправу, якщо поточна не працює</span><span class="p">стор. 76</span></li>
+        </ol>
+      </div>
+
+      <div class="part">
+        <div class="part-title"><span class="tag">Частина II</span><h3>121 популярне запитання і відповідь, 10 розділів</h3></div>
+        <ul class="topics">
+          <li><span>Розуміння методу та навчання</span><span class="p">стор. 80</span></li>
+          <li><span>Контрольна пауза та оцінка результату</span><span class="p">стор. 83</span></li>
+          <li><span>Розслаблення, увага та зручне положення</span><span class="p">стор. 88</span></li>
+          <li><span>Дихання в повсякденних діях і мовленні</span><span class="p">стор. 94</span></li>
+          <li><span>Рух, ходьба та фізичне навантаження</span><span class="p">стор. 96</span></li>
+          <li><span>Вправи, ритми та втома</span><span class="p">стор. 100</span></li>
+          <li><span>Режим, регулярність і відновлення</span><span class="p">стор. 104</span></li>
+          <li><span>Фізіологія дихання та газообміну</span><span class="p">стор. 108</span></li>
+          <li><span>Харчування та спостереження за станом</span><span class="p">стор. 116</span></li>
+          <li><span>Індивідуальні умови, безпека та обмеження</span><span class="p">стор. 119</span></li>
+        </ul>
+      </div>
+      <button class="btn ghost more" id="more" type="button" aria-expanded="false">Показати весь зміст</button>
+    </div>
+  </section>
+
+  <section class="pages-sec" aria-labelledby="pages-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Зазирніть усередину</p>
+        <h2 id="pages-title">Такий вигляд мають сторінки книги</h2>
+        <p class="lead">Схеми, ілюстрації та жива мова. Натисніть на сторінку, щоб роздивитися її більшою.</p>
+      </div>
+      <ul class="pages">
+        <li><figure><button type="button" data-zoom="img/page-19.jpg" aria-label="Відкрити сторінку 19 більшою"><img src="img/page-19.jpg" width="1800" height="2546" loading="lazy" alt="Сторінка 19: помилка №2, схема «правило лівої руки» на п’яти пальцях"></button><figcaption><b>Стор. 19.</b> Помилка №2: правило лівої руки</figcaption></figure></li>
+        <li><figure><button type="button" data-zoom="img/page-28.jpg" aria-label="Відкрити сторінку 28 більшою"><img src="img/page-28.jpg" width="1800" height="2546" loading="lazy" alt="Сторінка 28: помилка №5, секундомір і висновок «затримка — інструмент, а не суть методу»"></button><figcaption><b>Стор. 28.</b> Помилка №5: затримка — інструмент, а не суть методу</figcaption></figure></li>
+        <li><figure><button type="button" data-zoom="img/page-11.jpg" aria-label="Відкрити сторінку 11 більшою"><img src="img/page-11.jpg" width="1800" height="2546" loading="lazy" alt="Сторінка 11 зі вступу: автор розповідає про шлях до методу Бутейка"></button><figcaption><b>Стор. 11.</b> Вступ: шлях автора до методу</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+  <dialog class="lb" id="lb" aria-label="Сторінка книги"><img alt="" id="lb-img"></dialog>
+
+  <section class="excerpt" aria-label="Уривок із книги">
+    <div class="wrap">
+      <figure>
+        <blockquote>
+          <p>Метод Бутейка — це не колекція дихальних вправ. Це система.</p>
+          <p>Зміни відбуваються не тому, що Ви подивилися багато роликів. Вони відбуваються тоді, коли Ви правильно й регулярно виконуєте те, що вже зрозуміли.</p>
+        </blockquote>
+        <figcaption>Алік Муллахметов, «21 критична помилка новачка в методі Бутейка», помилка №1</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="audience">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Для кого</p>
+        <h2>Кому стане в пригоді книга</h2>
+      </div>
+      <ul class="who">
+        <li><b>Початківцям</b><span>Допоможе скласти правильне уявлення про метод і уникнути типових помилок із перших занять.</span></li>
+        <li><b>Тим, хто вже практикує ВЛГД</b><span>Дасть змогу розібрати власні заняття та краще розуміти динаміку контрольної паузи.</span></li>
+        <li><b>Тим, хто самостійно вивчає дихальні техніки</b><span>Пояснить, чим відрізняються дихальні вправи, затримки дихання та метод Бутейка.</span></li>
+        <li><b>Методистам і викладачам</b><span>Стане додатковим матеріалом для пояснення частих помилок і відповідей на запитання учнів.</span></li>
+        <li><b>Тим, хто цікавиться фізіологією дихання</b><span>Знайомить із регуляцією легеневої вентиляції, роллю вуглекислого газу та самоспостереженням.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="author" class="author">
+    <div class="wrap">
+      <img class="portrait" src="img/author.jpg" width="800" height="1000" alt="Алік Муллахметов">
+      <div class="author-copy">
+        <p class="eyebrow">Про автора</p>
+        <h2>Алік Муллахметов</h2>
+        <p class="lead">Біолог, викладач, фахівець із фізичної терапії та ерготерапії, методист-ревізор ВЛГД за методом Бутейка. Магістр освіти за спеціальністю «Біологія та здоров’я людини».</p>
+        <ul class="stats">
+          <li><b>30 років</b>дослідницької та викладацької діяльності</li>
+          <li><b>20+</b>наукових публікацій, зокрема в міжнародних виданнях</li>
+          <li><b>150+</b>методистів ВЛГД у Європі, Азії, Африці та Америці</li>
+        </ul>
+        <p>Засновник Академії здоров’я Аліка Муллахметова. Веде два YouTube-канали: про основи дихання та здоров’я і про застосування методу Бутейка в спорті.</p>
+        <div class="links">
+          <a href="https://www.youtube.com/@buteykolive" target="_blank" rel="noopener">YouTube: Академія здоров’я</a> <a href="https://www.youtube.com/@primefitguru" target="_blank" rel="noopener">YouTube: Prime Fit Guru</a> <a href="/uk/">Сайт buteykolive.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Питання</p>
+        <h2>Коротко про книгу</h2>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Як отримати книгу?</summary>
+          <p>Натисніть кнопку «Завантажити книгу в Telegram». Відкриється Telegram-бот: натисніть «Старт», і бот надішле PDF прямо в чат.</p>
+        </details>
+        <details>
+          <summary>Книга справді безкоштовна?</summary>
+          <p>Так. Завантаження безкоштовне. Автор дозволяє копіювати та поширювати книгу повністю або частинами в друкованому та електронному вигляді за умови, що зазначено ім’я автора та назву книги.</p>
+        </details>
+        <details>
+          <summary>Це курс із вправами?</summary>
+          <p>Ні. Це книга про те, як уникати типових помилок: вона пояснює принципи методу, фізіологію дихання та відповідає на часті запитання. Автор рекомендує консультації з підготовленим методистом, тому що збоку помилки видно краще.</p>
+        </details>
+        <details>
+          <summary>Чи підійде книга, якщо я тільки починаю?</summary>
+          <p>Так. Перша частина написана для новачків, а довідник зі 121 запитання зручно відкривати в міру практики.</p>
+        </details>
+        <details>
+          <summary>Чи можна перекладати та переказувати книгу?</summary>
+          <p>Так, перекладати, скорочувати та переробляти можна. Потрібно зазначити автора та назву книги й позначити внесені зміни.</p>
+        </details>
+        <details>
+          <summary>Чи замінює книга консультацію лікаря?</summary>
+          <p>Ні. Книга освітня і не містить діагнозів та призначень. Докладніше в блоці про безпеку нижче.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="safety" aria-labelledby="safety-title">
+    <div class="wrap">
+      <div class="box">
+        <h2 id="safety-title">Важливо про безпеку</h2>
+        <p>Книга призначена для освітніх та інформаційних цілей. Вона не замінює обстеження, спостереження та лікування у кваліфікованих фахівців.</p>
+        <ul>
+          <li>Людям із захворюваннями серця та судин, органів дихання, неврологічними та іншими хронічними захворюваннями, а також вагітним перед заняттями потрібно поговорити зі своїм лікарем.</li>
+          <li>У разі запаморочення, переднепритомного стану або помітного погіршення самопочуття вправу потрібно припинити.</li>
+          <li>У разі болю в грудях, вираженого утруднення дихання або втрати свідомості потрібно відразу викликати швидку допомогу.</li>
+          <li>Затримки дихання не можна виконувати у воді, за кермом і в будь-яких ситуаціях, де можлива втрата свідомості небезпечна.</li>
+          <li>Інформація з книги не є підставою скасовувати ліки, змінювати дозування або відмовлятися від призначеного лікування.</li>
+        </ul>
+        <p class="small">Реакція організму на дихальні вправи індивідуальна. Автор не гарантує певних лікувальних або оздоровчих результатів.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Не повторюйте помилок, яких уже припустилися сотні людей</h2>
+      <p>Завантажте книгу та звірте з нею свою практику. Це займе один вечір, а помітити свої помилки можна вже на перших розділах.</p>
+      <a class="btn" href="https://t.me/buteyko_bot?start=6b0427357f24747de80c9dcc" data-cta target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        Завантажити книгу в Telegram
+      </a>
+    </div>
+  </section>
+</main>
+
+<div class="stick" id="stick">
+  <a class="btn" href="https://t.me/buteyko_bot?start=6b0427357f24747de80c9dcc" data-cta target="_blank" rel="noopener">Завантажити книгу в Telegram</a>
+</div>
+
+<footer class="contacts">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <h3>Автор</h3>
+        <p>Алік Муллахметов<br>Методист-ревізор ВЛГД за методом Бутейка</p>
+      </div>
+      <div>
+        <h3>Консультації та навчання</h3>
+        <p>Індивідуальні консультації, навчання методу Бутейка, підготовка та атестація методистів ВЛГД.</p>
+      </div>
+      <div>
+        <h3>Зв’язатися</h3>
+        <p><a href="https://t.me/alikmullahmetov" target="_blank" rel="noopener">Telegram @alikmullahmetov</a><br>
+        Viber, WhatsApp: <a href="tel:+380997173275">+380 99 717 3275</a><br>
+        <a href="mailto:noastma@gmail.com">noastma@gmail.com</a></p>
+      </div>
+    </div>
+    <div class="legal">
+      <p>Автор: Алік Муллахметов. У створенні книги допомагала Аленький Цветочек.</p>
+      <p>© 2026 Алік Муллахметов. Книга «21 критична помилка новачка в методі Бутейка» поширюється вільно та безкоштовно за умови зазначення імені автора та назви книги. Під час перекладу, скорочення або переробки потрібно позначати внесені зміни.</p>
+      <p>Матеріали мають освітній характер і не замінюють консультацію лікаря. Результати індивідуальні.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // 1) Ссылка на Telegram-бота. Замените на адрес вашего бота, например "https://t.me/имя_бота".
+  var BOT_URL = "https://t.me/buteyko_bot?start=6b0427357f24747de80c9dcc";
+  // 2) ID видео YouTube (часть ссылки после v=). Если пусто, блок «Видео» скрыт.
+  var VIDEO_ID = "IZ28L6FG39s";   // 27.11.2026: ролик возвращён, в YouTube-студии начало обрезано (проверено по первым кадрам)
+
+  var lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img");
+  document.querySelectorAll("[data-zoom]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      lbImg.src = b.getAttribute("data-zoom");
+      lbImg.alt = b.querySelector("img").alt;
+      if (lb.showModal) lb.showModal();
+    });
+  });
+  if (lb) lb.addEventListener("click", function () { lb.close(); });
+
+  document.querySelectorAll("[data-cta]").forEach(function (a) { a.href = BOT_URL; });
+
+  if (VIDEO_ID) document.querySelectorAll("[data-video]").forEach(function (el) { el.hidden = false; });
+  else {   // пока ролика нет: раздел с обложкой книги и строкой, без кнопки в меню
+    var vs = document.getElementById("video"), vb = document.getElementById("video-box"), cv = document.querySelector('img[src$="img/cover.jpg"]');
+    vs.hidden = false; vb.style.aspectRatio = "4 / 5"; var im = new Image(); im.alt = ""; im.src = cv.src; vb.replaceChildren(im);
+    document.getElementById("video-soon").hidden = false;
+  }
+
+  // 3) нажатия «Скачать» в Google Analytics
+  document.querySelectorAll("[data-cta]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      if (window.gtag) gtag("event", "book_download_click", { place: a.closest(".stick") ? "bottom_bar" : a.closest(".hero") ? "hero" : "final" });
+    });
+  });
+
+  var more = document.getElementById("more");
+  more.addEventListener("click", function () {
+    var open = document.getElementById("inside").classList.toggle("open");
+    more.textContent = open ? "Згорнути зміст" : "Показати весь зміст";
+    more.setAttribute("aria-expanded", open);
+    if (!open) document.getElementById("inside").scrollIntoView();
+  });
+
+  // нижняя кнопка: видна, пока на экране нет ни первой, ни последней кнопки
+  var bar = document.getElementById("stick"), seen = new Map();
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { seen.set(e.target, e.isIntersecting || (e.target.classList.contains("cta-row") && e.boundingClientRect.top > 0)); });
+    bar.classList.toggle("show", ![].concat(Array.from(seen.values())).some(Boolean));
+  });
+  [document.querySelector(".hero .cta-row"), document.getElementById("video-box"), document.querySelector(".final"), document.querySelector("footer")].forEach(function (el) { if (el) io.observe(el); });
+
+  var box = document.getElementById("video-box");
+  if (box && VIDEO_ID) {
+    box.innerHTML = '<img src="img/video.jpg" alt="Обкладинка ролика про книгу «21 критична помилка новачка в методі Бутейка»">' +
+      '<button class="play" type="button" aria-label="Дивитися відео">' +
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></button>';
+    box.querySelector("button").addEventListener("click", function () {
+      box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + VIDEO_ID +
+        '?autoplay=1&rel=0" title="Відео про книгу" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    });
+  }
+})();
+</script>
+</body>
+</html>

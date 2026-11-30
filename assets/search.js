@@ -2,10 +2,13 @@
    Список страниц: search-ru.json / search-en.json рядом с этим файлом (собирает build/search_index.py). */
 (() => {
   const en = document.documentElement.lang === 'en';
-  const L = en
+  const uk = location.pathname === '/uk' || location.pathname.startsWith('/uk/');
+  const L = uk
+    ? { title: 'Пошук по сайту', ph: 'Що ви шукаєте?', close: 'Закрити', none: 'Нічого не знайшлося. Спробуйте інше слово.', hint: 'Наприклад: контрольна пауза, носове дихання, методисти', fail: 'Пошук зараз недоступний.' }
+    : en
     ? { title: 'Search the site', ph: 'What are you looking for?', close: 'Close', none: 'Nothing found. Try another word.', hint: 'For example: control pause, nasal breathing, instructors', fail: 'Search is unavailable right now.' }
     : { title: 'Поиск по сайту', ph: 'Что вы ищете?', close: 'Закрыть', none: 'Ничего не нашлось. Попробуйте другое слово.', hint: 'Например: контрольная пауза, носовое дыхание, методисты', fail: 'Поиск сейчас недоступен.' };
-  const src = new URL(en ? 'search-en.json' : 'search-ru.json', document.currentScript.src);
+  const src = new URL(uk ? 'search-uk.json' : en ? 'search-en.json' : 'search-ru.json', document.currentScript.src);
 
   const css = document.createElement('style');
   css.textContent = `
