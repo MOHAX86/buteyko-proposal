@@ -670,7 +670,7 @@ h1,h2,h3{font-weight:500!important}
   var more = document.getElementById("more");
   more.addEventListener("click", function () {
     var open = document.getElementById("inside").classList.toggle("open");
-    more.textContent = open ? "Свернуть оглавление" : "Показать всё оглавление";
+    more.textContent = open ? "Hide the table of contents" : "Show the full table of contents";
     more.setAttribute("aria-expanded", open);
     if (!open) document.getElementById("inside").scrollIntoView();
   });
